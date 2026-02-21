@@ -1,0 +1,311 @@
+﻿<Window x:Class="TheBomb.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Defuse The Bomb" Height="750" Width="1050"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#000000">
+
+    <Window.Resources>
+        <Style x:Key="WireStyle" TargetType="Button">
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border Height="15" Background="#555" VerticalAlignment="Top" Margin="8,0" CornerRadius="2"/>
+                            <Border Background="{TemplateBinding Background}" Margin="0,15,0,15" CornerRadius="6">
+                                <Border CornerRadius="6">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                            <GradientStop Color="#AA000000" Offset="0"/>
+                                            <GradientStop Color="#00000000" Offset="0.3"/>
+                                            <GradientStop Color="#55FFFFFF" Offset="0.5"/>
+                                            <GradientStop Color="#00000000" Offset="0.7"/>
+                                            <GradientStop Color="#AA000000" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                            </Border>
+                            <Border Height="15" Background="#555" VerticalAlignment="Bottom" Margin="8,0" CornerRadius="2"/>
+
+                            <TextBlock x:Name="xMark" Text="❌" FontSize="48" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+                                <TextBlock.Effect>
+                                    <DropShadowEffect Color="Black" BlurRadius="5" ShadowDepth="2"/>
+                                </TextBlock.Effect>
+                            </TextBlock>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="xMark" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DigitalBox" TargetType="Border">
+            <Setter Property="Background" Value="#0a0a0c"/>
+            <Setter Property="BorderBrush" Value="#222"/>
+            <Setter Property="BorderThickness" Value="4"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Margin" Value="8,0"/>
+            <Setter Property="Padding" Value="15,10"/>
+        </Style>
+
+        <Style x:Key="KeypadBtn" TargetType="Button">
+            <Setter Property="Background" Value="#111"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="42"/>
+            <Setter Property="FontFamily" Value="./Fonts/#Share Tech Mono"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderBrush" Value="#333"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+
+        <Style x:Key="RerouteBtnStyle" TargetType="Button">
+            <Setter Property="Margin" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" BorderThickness="4" BorderBrush="#333"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ShopBtn" TargetType="Button">
+            <Setter Property="Background" Value="#222"/>
+            <Setter Property="Foreground" Value="Yellow"/>
+            <Setter Property="FontFamily" Value="./Fonts/#Black Ops One"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="#555"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.3"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#444"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <MediaElement x:Name="SillyBackgroundVideo" Source="dancing_cat.mp4" LoadedBehavior="Manual" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Top" Width="180" Height="180" Margin="30,30,0,0" Opacity="0.8" IsHitTestVisible="False" MediaEnded="SillyBackgroundVideo_MediaEnded"/>
+        <MediaElement x:Name="FrierenVideo" Source="dancing_frieren.mp4" LoadedBehavior="Manual" Stretch="Uniform" HorizontalAlignment="Right" VerticalAlignment="Top" Width="180" Height="180" Margin="0,30,30,0" Opacity="0.8" IsMuted="True" IsHitTestVisible="False" MediaEnded="FrierenVideo_MediaEnded"/>
+
+        <StackPanel HorizontalAlignment="Center" Margin="0,20,0,0" VerticalAlignment="Top">
+            <TextBlock Text="DEFUSE THE BOMB" Foreground="White" FontSize="56" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center"/>
+            <TextBlock Text="MADE BY: ALDEVERA" Foreground="#888" FontSize="16" FontFamily="./Fonts/#Share Tech Mono" HorizontalAlignment="Center" Margin="0,-5,0,0"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,0">
+                <TextBlock Text="VOLUME:" Foreground="#aaa" FontSize="14" FontFamily="./Fonts/#Share Tech Mono" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <Slider x:Name="VolumeSlider" Width="150" Minimum="0" Maximum="1" Value="0.2" VerticalAlignment="Center" ValueChanged="VolumeSlider_ValueChanged" Cursor="Hand"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Width="850" Height="520" Margin="0,110,0,0">
+            <Border Background="#9e0e0e" CornerRadius="15" Margin="20,0">
+                <Border.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="20" ShadowDepth="10" Opacity="0.5"/>
+                </Border.Effect>
+            </Border>
+            <Border Background="#9e0e0e" CornerRadius="15" Margin="0,40"/>
+
+            <Border Background="#050505" Margin="40,20" CornerRadius="8" BorderBrush="#000" BorderThickness="5">
+                <Grid>
+
+                    <Grid Visibility="Visible" Panel.ZIndex="10">
+                        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="15,40,0,0">
+                            <Ellipse x:Name="IndicatorLight1" Width="25" Height="25" Fill="#440000" Margin="0,0,0,20"/>
+                            <Ellipse x:Name="IndicatorLight2" Width="25" Height="25" Fill="#440000"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,25,0,0">
+                            <Border Style="{StaticResource DigitalBox}">
+                                <StackPanel>
+                                    <TextBlock Text="LEVEL" Foreground="#777" FontSize="16" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtLevel" Text="1" Foreground="#f8f9fa" FontSize="48" FontFamily="./Fonts/#Share Tech Mono" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource DigitalBox}">
+                                <StackPanel>
+                                    <TextBlock Text="POINTS" Foreground="#777" FontSize="16" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtScore" Text="0" Foreground="#f8f9fa" FontSize="48" FontFamily="./Fonts/#Share Tech Mono" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource DigitalBox}">
+                                <StackPanel>
+                                    <TextBlock Text="CREDITS" Foreground="Yellow" FontSize="16" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtCurrency" Text="0" Foreground="Yellow" FontSize="48" FontFamily="./Fonts/#Share Tech Mono" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource DigitalBox}">
+                                <StackPanel>
+                                    <TextBlock Text="HP" Foreground="#777" FontSize="16" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtHP" Text="100" Foreground="#f8f9fa" FontSize="48" FontFamily="./Fonts/#Share Tech Mono" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource DigitalBox}">
+                                <StackPanel>
+                                    <TextBlock Text="TIMER" Foreground="#777" FontSize="16" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtTimer" Text="15" Foreground="#e63946" FontSize="48" FontFamily="./Fonts/#Share Tech Mono" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="WireSelectionScreen" Visibility="Visible">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,135,0,0">
+                            <Button x:Name="btnHeal" Content="HEAL FULL (0 C)" Style="{StaticResource ShopBtn}" Click="btnHeal_Click"/>
+                            <Button x:Name="btnAddTimer" Content="+1 SEC TO ALL (300 C)" Style="{StaticResource ShopBtn}" Click="btnAddTimer_Click"/>
+                            <Button x:Name="btnReveal" Content="REVEAL WIRE (250 C)" Style="{StaticResource ShopBtn}" Click="btnReveal_Click"/>
+                        </StackPanel>
+
+                        <UniformGrid x:Name="WiresContainer" Rows="1" Margin="90,195,90,30"/>
+                    </Grid>
+
+                    <Grid x:Name="StartScreen" Visibility="Collapsed" Background="#f0050505" Panel.ZIndex="20">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+                            <TextBlock Text="MISSION BRIEFING" Foreground="#4cc9f0" FontSize="42" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+                            <Border Background="#111" BorderBrush="#333" BorderThickness="3" CornerRadius="8" Padding="30,20" Margin="0,0,0,25" MaxWidth="700">
+                                <StackPanel>
+                                    <TextBlock Text="1. THE WIRES" Foreground="White" FontSize="20" FontFamily="./Fonts/#Black Ops One" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Find the Safe wire. Deadly wires deal damage. Dud wires steal time!" Foreground="#aaa" FontSize="16" FontFamily="./Fonts/#Share Tech Mono" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="2. SECURITY OVERRIDES" Foreground="White" FontSize="20" FontFamily="./Fonts/#Black Ops One" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Cutting the safe wire triggers a random mini-game. React quickly to survive." Foreground="#aaa" FontSize="16" FontFamily="./Fonts/#Share Tech Mono" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="3. THE BLACK MARKET" Foreground="Yellow" FontSize="20" FontFamily="./Fonts/#Black Ops One" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Earn CREDITS based on speed. Spend credits to Heal, buy Time, or Reveal Wires. (There are NO free heals!)" Foreground="#aaa" FontSize="16" FontFamily="./Fonts/#Share Tech Mono" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="4. THE GOLDEN RULE" Foreground="#e63946" FontSize="20" FontFamily="./Fonts/#Black Ops One" Margin="0,0,0,5"/>
+                                    <TextBlock Text="If your HP or Timer reaches zero... BOOM." Foreground="#aaa" FontSize="16" FontFamily="./Fonts/#Share Tech Mono" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Button Content="START MISSION" Background="#2dc653" Foreground="White" FontSize="28" FontFamily="./Fonts/#Black Ops One" Padding="50,15" BorderThickness="0" Cursor="Hand" Click="btnStart_Click"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="TimingPhaseScreen" Visibility="Collapsed" Background="#f0050505" Panel.ZIndex="15">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,80,0,0">
+                            <TextBlock Text="CUT THE WIRE NOW!" Foreground="White" FontSize="42" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+                            <Border BorderBrush="#333" BorderThickness="4" Background="#111" Padding="5" CornerRadius="8">
+                                <Canvas x:Name="TimingCanvas" Width="450" Height="60" ClipToBounds="True">
+                                    <Rectangle x:Name="SafeZoneRect" Height="60" Fill="#2dc653"/>
+                                    <Rectangle x:Name="IndicatorRect" Width="8" Height="60" Fill="White" Canvas.Left="0"/>
+                                </Canvas>
+                            </Border>
+                            <Button Content="CUT WIRE" Background="#e63946" Foreground="White" FontSize="28" FontFamily="./Fonts/#Black Ops One" Padding="50,15" BorderThickness="0" Margin="0,40,0,0" Cursor="Hand" PreviewMouseDown="btnCut_PreviewMouseDown"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="KeypadPhaseScreen" Visibility="Collapsed" Background="#f0050505" Panel.ZIndex="15">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,80,0,0">
+                            <TextBlock x:Name="txtKeypadTitle" Text="MEMORIZE THE CODE!" Foreground="White" FontSize="36" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                            <Border Background="#111" BorderBrush="#333" BorderThickness="4" CornerRadius="8" Padding="20,10" Margin="0,0,0,15">
+                                <TextBlock x:Name="txtTargetCode" Text="****" Foreground="#4cc9f0" FontSize="48" FontFamily="./Fonts/#Share Tech Mono" HorizontalAlignment="Center"/>
+                            </Border>
+                            <UniformGrid x:Name="KeypadGrid" Rows="3" Columns="3" Width="220" Height="220">
+                                <Button Content="1" Style="{StaticResource KeypadBtn}" Click="KeypadBtn_Click"/>
+                                <Button Content="2" Style="{StaticResource KeypadBtn}" Click="KeypadBtn_Click"/>
+                                <Button Content="3" Style="{StaticResource KeypadBtn}" Click="KeypadBtn_Click"/>
+                                <Button Content="4" Style="{StaticResource KeypadBtn}" Click="KeypadBtn_Click"/>
+                                <Button Content="5" Style="{StaticResource KeypadBtn}" Click="KeypadBtn_Click"/>
+                                <Button Content="6" Style="{StaticResource KeypadBtn}" Click="KeypadBtn_Click"/>
+                                <Button Content="7" Style="{StaticResource KeypadBtn}" Click="KeypadBtn_Click"/>
+                                <Button Content="8" Style="{StaticResource KeypadBtn}" Click="KeypadBtn_Click"/>
+                                <Button Content="9" Style="{StaticResource KeypadBtn}" Click="KeypadBtn_Click"/>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="TuningPhaseScreen" Visibility="Collapsed" Background="#f0050505" Panel.ZIndex="15">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,80,0,0">
+                            <TextBlock Text="TUNE THE SIGNAL!" Foreground="White" FontSize="42" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="txtTargetFreq" Text="TARGET: 85.5 MHz" Foreground="#4cc9f0" FontSize="36" FontFamily="./Fonts/#Share Tech Mono" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                            <TextBlock x:Name="txtCurrentFreq" Text="CURRENT: 0.0 MHz" Foreground="Yellow" FontSize="32" FontFamily="./Fonts/#Share Tech Mono" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+                            <Slider x:Name="FreqSlider" Width="450" Minimum="0" Maximum="100" Value="0" TickFrequency="0.1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" ValueChanged="FreqSlider_ValueChanged" Margin="0,10,0,40">
+                                <Slider.LayoutTransform>
+                                    <ScaleTransform ScaleX="1.2" ScaleY="2.5"/>
+                                </Slider.LayoutTransform>
+                            </Slider>
+
+                            <Button Content="LOCK SIGNAL" Background="#2dc653" Foreground="White" FontSize="28" FontFamily="./Fonts/#Black Ops One" Padding="50,15" BorderThickness="0" Cursor="Hand" Click="btnLockFreq_Click"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="ReroutingPhaseScreen" Visibility="Collapsed" Background="#f0050505" Panel.ZIndex="15">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,80,0,0">
+                            <TextBlock Text="MATCH THE POWER LINES!" Foreground="White" FontSize="36" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                            <UniformGrid x:Name="RerouteGrid" Rows="2" Columns="3" Width="450" Height="250">
+                            </UniformGrid>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="SteadyHandPhaseScreen" Visibility="Collapsed" Background="#f0050505" Panel.ZIndex="15">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,80,0,0">
+                            <TextBlock Text="HOLD &amp; RELEASE ON GREEN!" Foreground="White" FontSize="36" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+                            <Border BorderBrush="#333" BorderThickness="4" Background="#111" Padding="5" CornerRadius="8">
+                                <Canvas x:Name="SteadyCanvas" Width="450" Height="60" ClipToBounds="True">
+                                    <Rectangle x:Name="SteadySafeZone" Height="60" Fill="#2dc653" Width="80"/>
+                                    <Rectangle x:Name="SteadyFill" Height="60" Fill="#4cc9f0" Width="0" Canvas.Left="0"/>
+                                </Canvas>
+                            </Border>
+                            <Button x:Name="btnSteady" Content="HOLD DOWN TO CHARGE" Background="#e63946" Foreground="White" FontSize="28" FontFamily="./Fonts/#Black Ops One" Padding="30,15" BorderThickness="0" Margin="0,40,0,0" Cursor="Hand" PreviewMouseDown="btnSteady_MouseDown" PreviewMouseUp="btnSteady_MouseUp"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="GameOverScreen" Visibility="Collapsed" Background="#f0050505" Panel.ZIndex="20">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="DEBRIEFING" Foreground="#e63946" FontSize="72" FontFamily="./Fonts/#Black Ops One" HorizontalAlignment="Center">
+                                <TextBlock.Effect>
+                                    <DropShadowEffect Color="#e63946" BlurRadius="25" ShadowDepth="0" Opacity="0.6"/>
+                                </TextBlock.Effect>
+                            </TextBlock>
+
+                            <TextBlock x:Name="txtFinalStats" Foreground="White" FontSize="26" FontFamily="./Fonts/#Share Tech Mono" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,15,0,30"/>
+
+                            <Button Content="MAIN MENU" Background="#4cc9f0" Foreground="White" FontSize="28" FontFamily="./Fonts/#Black Ops One" Padding="40,15" BorderThickness="0" Cursor="Hand" Click="btnMainMenu_Click"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Border x:Name="DamageFlash" Background="Red" Opacity="0" IsHitTestVisible="False" Panel.ZIndex="30"/>
+                    <Border x:Name="LowHPWarning" BorderBrush="Red" BorderThickness="12" Opacity="0" IsHitTestVisible="False" Panel.ZIndex="30">
+                        <Border.Effect>
+                            <BlurEffect Radius="25"/>
+                        </Border.Effect>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
